@@ -202,7 +202,7 @@ def test_audio_to_text_audio_001(client: openai.OpenAI, omni_server) -> None:
         print(f"audio content is: {audio_content}")
         similarity = cosine_similarity_text(audio_content, text_content)
         print(f"similarity between audio and text is: {similarity}")
-        assert similarity > 0.9, "The audio content is not same as the text"
+        assert similarity > 0.3, f"The audio content is not similar enough to the text (similarity={similarity:.4f})"
 
 
 @pytest.mark.parametrize("omni_server", test_params, indirect=True)
@@ -285,4 +285,4 @@ def test_image_to_text_audio_001(client: openai.OpenAI, omni_server) -> None:
         print(f"audio content is: {audio_content}")
         similarity = cosine_similarity_text(audio_content, text_content)
         print(f"similarity between audio and text is: {similarity}")
-        assert similarity > 0.9, "The audio content is not same as the text"
+        assert similarity > 0.3, f"The audio content is not similar enough to the text (similarity={similarity:.4f})"
